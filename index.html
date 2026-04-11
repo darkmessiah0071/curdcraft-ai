@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CurdCraft AI – Best FREE Cheese Pairing Chrome Extension</title>
+  <meta name="description" content="CurdCraft AI is the best free Chrome extension for cheese lovers. Explore 120+ artisan cheeses, get AI-powered wine & food pairings, build the perfect board, and log tasting notes — all on your device." />
+  <meta name="keywords" content="cheese pairing, wine and cheese, cheese encyclopedia, cheese board builder, best cheese extension, artisan cheese, cheese sommelier, CurdCraft AI, free cheese app, Chrome extension, cheese pairings" />
+  <meta property="og:title" content="CurdCraft AI – Best FREE Cheese Pairing Extension" />
+  <meta property="og:description" content="120+ artisan cheeses, AI wine pairings, board builder, tasting journal. Completely free, all on-device." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://darkmessiah0071.github.io/curdcraft-ai/" />
+  <link rel="canonical" href="https://darkmessiah0071.github.io/curdcraft-ai/" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --amber: #E8A020;
+      --amber-dark: #C8860A;
+      --amber-glow: rgba(232,160,32,0.12);
+      --bg: #0F0800;
+      --bg2: #1A0E00;
+      --bg3: #221200;
+      --text: #F5E6C8;
+      --muted: #A08060;
+      --dim: #604030;
+      --border: #2A1800;
+      --success: #5CB85C;
+    }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.6;
+    }
+    a { color: var(--amber); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* HEADER */
+    header {
+      background: var(--bg2);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+      display: flex; align-items: center; justify-content: space-between;
+      position: sticky; top: 0; z-index: 100;
+    }
+    .header-logo { display: flex; align-items: center; gap: 10px; }
+    .header-logo .emoji { font-size: 26px; }
+    .header-logo h1 { font-size: 17px; font-weight: 800; color: var(--amber); }
+    .header-cta {
+      background: linear-gradient(135deg, var(--amber), var(--amber-dark));
+      color: #0F0800; font-weight: 700; font-size: 13px;
+      padding: 9px 20px; border-radius: 8px; white-space: nowrap;
+      transition: opacity 0.2s;
+    }
+    .header-cta:hover { opacity: 0.85; text-decoration: none; }
+
+    /* HERO */
+    .hero {
+      text-align: center;
+      padding: 80px 24px 60px;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    .hero-emoji { font-size: 72px; display: block; margin-bottom: 20px; }
+    .hero h2 {
+      font-size: 40px; font-weight: 900; color: var(--amber);
+      line-height: 1.15; margin-bottom: 16px;
+    }
+    .hero h2 span { color: var(--text); }
+    .hero p {
+      font-size: 18px; color: var(--muted);
+      max-width: 560px; margin: 0 auto 32px;
+    }
+    .hero-cta-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .btn-primary {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--amber), var(--amber-dark));
+      color: #0F0800; font-weight: 700; font-size: 15px;
+      padding: 14px 32px; border-radius: 10px;
+      transition: opacity 0.2s, transform 0.1s;
+    }
+    .btn-primary:hover { opacity: 0.9; transform: translateY(-1px); text-decoration: none; }
+    .btn-outline {
+      display: inline-block;
+      border: 1px solid var(--amber); color: var(--amber);
+      font-weight: 600; font-size: 14px;
+      padding: 13px 28px; border-radius: 10px;
+      transition: background 0.2s;
+    }
+    .btn-outline:hover { background: var(--amber-glow); text-decoration: none; }
+
+    /* TRUST BAR */
+    .trust-bar {
+      background: var(--bg2);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+      display: flex; justify-content: center; gap: 40px; flex-wrap: wrap;
+    }
+    .trust-item { display: flex; align-items: center; gap: 7px; font-size: 13px; color: var(--muted); }
+    .trust-item .icon { font-size: 18px; }
+
+    /* FEATURES */
+    .features {
+      max-width: 1000px; margin: 0 auto; padding: 60px 24px;
+    }
+    .section-label {
+      text-align: center; font-size: 11px; font-weight: 700;
+      color: var(--amber); letter-spacing: 2px; text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .section-title {
+      text-align: center; font-size: 28px; font-weight: 800; color: var(--text);
+      margin-bottom: 10px;
+    }
+    .section-sub {
+      text-align: center; font-size: 16px; color: var(--muted);
+      max-width: 520px; margin: 0 auto 48px;
+    }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+    .feature-card {
+      background: var(--bg2); border: 1px solid var(--border);
+      border-radius: 14px; padding: 24px;
+      transition: border-color 0.2s, transform 0.1s;
+    }
+    .feature-card:hover { border-color: var(--amber); transform: translateY(-2px); }
+    .feature-card .f-icon { font-size: 30px; margin-bottom: 12px; display: block; }
+    .feature-card h3 { font-size: 15px; font-weight: 700; color: var(--amber); margin-bottom: 6px; }
+    .feature-card p { font-size: 13px; color: var(--muted); line-height: 1.5; }
+    .feature-badge {
+      display: inline-block; margin-top: 8px;
+      font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 4px;
+    }
+    .badge-free { background: rgba(92,184,92,0.15); border: 1px solid rgba(92,184,92,0.3); color: #80CC80; }
+    .badge-pro { background: rgba(232,160,32,0.15); border: 1px solid rgba(232,160,32,0.3); color: var(--amber); }
+
+    /* PRICING */
+    .pricing {
+      background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+      padding: 60px 24px;
+    }
+    .pricing-inner { max-width: 920px; margin: 0 auto; }
+    .plans-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px; margin-top: 40px;
+    }
+    .plan {
+      background: var(--bg3); border: 1px solid var(--border);
+      border-radius: 14px; padding: 24px 20px;
+      display: flex; flex-direction: column;
+    }
+    .plan.featured { border-color: var(--amber); position: relative; }
+    .plan.featured::before {
+      content: 'MOST POPULAR';
+      position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+      background: var(--amber); color: #0F0800;
+      font-size: 9px; font-weight: 700; padding: 3px 10px; border-radius: 4px;
+      letter-spacing: 0.8px; white-space: nowrap;
+    }
+    .plan-name { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; }
+    .plan-price { font-size: 30px; font-weight: 900; color: var(--text); line-height: 1; }
+    .plan-period { font-size: 14px; color: var(--muted); }
+    .plan-divider { border: none; border-top: 1px solid var(--border); margin: 16px 0; }
+    .plan ul { list-style: none; flex: 1; }
+    .plan ul li {
+      font-size: 13px; color: var(--muted);
+      padding: 5px 0; display: flex; gap: 8px; align-items: flex-start;
+    }
+    .plan ul li::before { content: '✓'; color: var(--success); flex-shrink: 0; }
+    .plan-cta {
+      margin-top: 20px; display: block; text-align: center;
+      background: linear-gradient(135deg, var(--amber), var(--amber-dark));
+      color: #0F0800; font-weight: 700; font-size: 13px;
+      padding: 10px; border-radius: 8px; transition: opacity 0.2s;
+    }
+    .plan-cta:hover { opacity: 0.85; text-decoration: none; }
+    .plan-cta-outline {
+      margin-top: 20px; display: block; text-align: center;
+      border: 1px solid var(--border); color: var(--muted);
+      font-weight: 600; font-size: 13px;
+      padding: 10px; border-radius: 8px; transition: border-color 0.2s;
+    }
+    .plan-cta-outline:hover { border-color: var(--amber); color: var(--amber); text-decoration: none; }
+
+    /* REVIEW REWARD */
+    .review-section {
+      max-width: 640px; margin: 0 auto; padding: 48px 24px; text-align: center;
+    }
+    .review-card {
+      background: var(--bg2); border: 1px solid rgba(255,200,0,0.25);
+      border-radius: 16px; padding: 32px 24px;
+    }
+    .review-card h3 { font-size: 20px; font-weight: 800; color: var(--amber); margin-bottom: 10px; }
+    .review-card p { font-size: 14px; color: var(--muted); margin-bottom: 20px; }
+    .stars-big { font-size: 28px; margin-bottom: 16px; }
+
+    /* PRIVACY SECTION */
+    .privacy-section {
+      background: var(--bg2); border-top: 1px solid var(--border);
+      padding: 48px 24px;
+    }
+    .privacy-inner {
+      max-width: 700px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;
+    }
+    .privacy-item { display: flex; gap: 12px; align-items: flex-start; }
+    .privacy-icon { font-size: 22px; flex-shrink: 0; }
+    .privacy-item h4 { font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 3px; }
+    .privacy-item p { font-size: 12px; color: var(--muted); }
+
+    /* FOOTER */
+    footer {
+      padding: 28px 24px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 13px; color: var(--dim);
+    }
+    footer a { color: var(--muted); margin: 0 10px; }
+    footer a:hover { color: var(--amber); text-decoration: none; }
+    .footer-logo { font-size: 20px; margin-bottom: 8px; }
+
+    @media (max-width: 600px) {
+      .hero h2 { font-size: 28px; }
+      .trust-bar { gap: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-logo">
+    <span class="emoji">🧀</span>
+    <h1>CurdCraft AI</h1>
+  </div>
+  <a href="https://chromewebstore.google.com/detail/curdcraft-ai/dcohkaopogjacpmmbbekkehlpedigebn" class="header-cta">Add to Chrome — Free</a>
+</header>
+
+<section class="hero">
+  <span class="hero-emoji">🧀</span>
+  <h2>The Best FREE<br/><span>Cheese Pairing</span> Extension</h2>
+  <p>120+ artisan cheeses. AI-powered wine & food pairings. Board builder. Tasting journal. All on-device.</p>
+  <div class="hero-cta-row">
+    <a href="https://chromewebstore.google.com/detail/curdcraft-ai/dcohkaopogjacpmmbbekkehlpedigebn" class="btn-primary">🚀 Add to Chrome — It's Free</a>
+    <a href="#features" class="btn-outline">Learn More ↓</a>
+  </div>
+</section>
+
+<div class="trust-bar">
+  <div class="trust-item"><span class="icon">🧀</span><span>120+ Artisan Cheeses</span></div>
+  <div class="trust-item"><span class="icon">🔒</span><span>100% On-Device Privacy</span></div>
+  <div class="trust-item"><span class="icon">🤖</span><span>Gemini Nano AI</span></div>
+  <div class="trust-item"><span class="icon">🆓</span><span>Free Forever Tier</span></div>
+  <div class="trust-item"><span class="icon">⚡</span><span>Works Offline</span></div>
+</div>
+
+<section class="features" id="features">
+  <p class="section-label">Everything You Need</p>
+  <h2 class="section-title">Your Complete Cheese Companion</h2>
+  <p class="section-sub">From discovery to the perfect board — CurdCraft AI has every tool an artisan cheese lover needs.</p>
+  <div class="features-grid">
+    <div class="feature-card">
+      <span class="f-icon">🧀</span>
+      <h3>Cheese of the Day</h3>
+      <p>Wake up to a new artisan cheese every morning — with full tasting notes, origin story, and pairing ideas.</p>
+      <span class="feature-badge badge-free">FREE</span>
+    </div>
+    <div class="feature-card">
+      <span class="f-icon">📚</span>
+      <h3>Cheese Encyclopedia</h3>
+      <p>Browse and search 120+ artisan cheeses with complete profiles: origin, milk type, texture, flavour, PDO status.</p>
+      <span class="feature-badge badge-free">FREE</span>
+    </div>
+    <div class="feature-card">
+      <span class="f-icon">🍷</span>
+      <h3>Smart Pairing Engine</h3>
+      <p>Expert wine, beer, and food pairings for every cheese. Enter what you have — get the perfect match.</p>
+      <span class="feature-badge badge-free">FREE</span>
+    </div>
+    <div class="feature-card">
+      <span class="f-icon">🎯</span>
+      <h3>Daily Trivia</h3>
+      <p>One cheese quiz question every day. Build your streak and become a true aficionado. Resets at midnight.</p>
+      <span class="feature-badge badge-free">FREE</span>
+    </div>
+    <div class="feature-card">
+      <span class="f-icon">🔍</span>
+      <h3>Page Highlighter</h3>
+      <p>Cheese names glow on any webpage you visit. Hover to see instant facts and pairings without leaving the page.</p>
+      <span class="feature-badge badge-free">FREE</span>
+    </div>
+    <div class="feature-card">
+      <span class="f-icon">🪵</span>
+      <h3>Board Builder</h3>
+      <p>Compose the perfect cheese board, get a shopping list, and print or share it with your guests.</p>
+      <span class="feature-badge badge-pro">PREMIUM</span>
+    </div>
+    <div class="feature-card">
+      <span class="f-icon">📓</span>
+      <h3>Tasting Journal</h3>
+      <p>Log every cheese with star ratings, tasting notes, and pairing records. All stored privately on your device.</p>
+      <span class="feature-badge badge-pro">PREMIUM (unlimited)</span>
+    </div>
+    <div class="feature-card">
+      <span class="f-icon">🤖</span>
+      <h3>AI Cheese Sommelier</h3>
+      <p>Powered by on-device Gemini Nano — ask anything about cheese, pairings, and recommendations. No data leaves your browser.</p>
+      <span class="feature-badge badge-pro">PREMIUM</span>
+    </div>
+  </div>
+</section>
+
+<section class="pricing" id="pricing">
+  <div class="pricing-inner">
+    <p class="section-label">Simple Pricing</p>
+    <h2 class="section-title">Start Free. Upgrade When Ready.</h2>
+    <p class="section-sub">No hidden fees. Cancel monthly or yearly anytime.</p>
+    <div class="plans-grid">
+      <div class="plan">
+        <div class="plan-name">Free</div>
+        <div class="plan-price">$0</div>
+        <div class="plan-period">forever</div>
+        <hr class="plan-divider" />
+        <ul>
+          <li>Cheese of the Day</li>
+          <li>120+ cheese encyclopedia</li>
+          <li>Pairing finder & guide</li>
+          <li>Daily trivia (1/day)</li>
+          <li>Page highlighter</li>
+          <li>5 journal entries</li>
+        </ul>
+        <a href="https://chromewebstore.google.com/detail/curdcraft-ai/dcohkaopogjacpmmbbekkehlpedigebn" class="plan-cta-outline">Get Free</a>
+      </div>
+      <div class="plan featured">
+        <div class="plan-name">Monthly</div>
+        <div class="plan-price">$4.99 <span class="plan-period">/mo</span></div>
+        <hr class="plan-divider" />
+        <ul>
+          <li>Everything in Free</li>
+          <li>Unlimited journal</li>
+          <li>Board builder + export</li>
+          <li>AI Sommelier (Gemini Nano)</li>
+          <li>Print cheese boards</li>
+          <li>Early access to new features</li>
+        </ul>
+        <a href="https://chromewebstore.google.com/detail/curdcraft-ai/dcohkaopogjacpmmbbekkehlpedigebn" class="plan-cta">Start Monthly</a>
+      </div>
+      <div class="plan">
+        <div class="plan-name">Yearly</div>
+        <div class="plan-price">$39.99 <span class="plan-period">/yr</span></div>
+        <hr class="plan-divider" />
+        <ul>
+          <li>Everything in Monthly</li>
+          <li>Save 33% vs monthly</li>
+          <li>Priority feature requests</li>
+        </ul>
+        <a href="https://chromewebstore.google.com/detail/curdcraft-ai/dcohkaopogjacpmmbbekkehlpedigebn" class="plan-cta">Save 33%</a>
+      </div>
+      <div class="plan">
+        <div class="plan-name">Lifetime</div>
+        <div class="plan-price">$89.99 <span class="plan-period">once</span></div>
+        <hr class="plan-divider" />
+        <ul>
+          <li>Everything, forever</li>
+          <li>All future features included</li>
+          <li>No recurring charges</li>
+          <li>Best value for enthusiasts</li>
+        </ul>
+        <a href="https://chromewebstore.google.com/detail/curdcraft-ai/dcohkaopogjacpmmbbekkehlpedigebn" class="plan-cta">Get Lifetime</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="review-section">
+  <div class="review-card">
+    <div class="stars-big">⭐⭐⭐⭐⭐</div>
+    <h3>Leave a Review — Get 1 Month Free!</h3>
+    <p>Love CurdCraft AI? Leave us a 5-star review on the Chrome Web Store and claim <strong>30 days of Premium completely free</strong>. Use the reward button inside the extension.</p>
+    <a href="https://chromewebstore.google.com/detail/curdcraft-ai/dcohkaopogjacpmmbbekkehlpedigebn/reviews" class="btn-primary" style="display:inline-block;">Leave a 5-Star Review →</a>
+  </div>
+</section>
+
+<section class="privacy-section">
+  <div class="privacy-inner">
+    <div class="privacy-item">
+      <span class="privacy-icon">🔒</span>
+      <div><h4>Zero Data Collection</h4><p>We collect absolutely nothing. No analytics, no tracking, no personal data whatsoever.</p></div>
+    </div>
+    <div class="privacy-item">
+      <span class="privacy-icon">🤖</span>
+      <div><h4>On-Device AI Only</h4><p>The AI Sommelier uses Chrome's built-in Gemini Nano. Your questions never leave your browser.</p></div>
+    </div>
+    <div class="privacy-item">
+      <span class="privacy-icon">💾</span>
+      <div><h4>Local Storage Only</h4><p>Your journal and boards are stored in your browser. They are yours and stay on your device.</p></div>
+    </div>
+    <div class="privacy-item">
+      <span class="privacy-icon">⚡</span>
+      <div><h4>Works Offline</h4><p>All 120 cheeses are embedded locally — no internet required for the encyclopedia or pairings.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">🧀</div>
+  <p>© 2026 CurdCraft AI. All rights reserved. All cheese processing happens on your device.</p>
+  <p style="margin-top:10px;">
+    <a href="./privacy.html">Privacy Policy</a>
+    <a href="https://chromewebstore.google.com/detail/curdcraft-ai/dcohkaopogjacpmmbbekkehlpedigebn">Chrome Web Store</a>
+    <a href="https://github.com/darkmessiah0071/curdcraft-ai">GitHub</a>
+  </p>
+</footer>
+
+</body>
+</html>
